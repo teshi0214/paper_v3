@@ -1,0 +1,144 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📝 Paper Writing Agent - デプロイコマンド集
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 目的: ADKで作成した論文作成エージェントをAgent Engineにデプロイ
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✨ 最速デプロイ（3ステップ）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1️⃣ 依存関係をインストール
+   pip install -r requirements.txt
+
+2️⃣ Google Cloud認証
+   gcloud auth login
+   gcloud auth application-default login
+
+3️⃣ デプロイ実行
+   python deploy.py
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📋 詳細な手順
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+【ステップ1】環境準備
+$ pip install -r requirements.txt
+
+【ステップ2】デプロイ前チェック
+$ python check_deployment.py
+
+【ステップ3】Google Cloud認証
+$ gcloud auth login
+$ gcloud auth application-default login
+$ gcloud config set project agent-vi-473112
+
+【ステップ4】デプロイ実行
+$ python deploy.py
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🚀 デプロイ方法の選択
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+【方法A】ワンクリックデプロイ
+$ ./run_deployment.sh
+→ チェックとデプロイを自動実行
+
+【方法B】標準デプロイ（ADK CLI）
+$ python deploy.py
+→ 最も一般的な方法
+
+【方法C】Python SDK デプロイ
+$ python deploy.py --method sdk
+→ より細かい制御が可能
+
+【方法D】カスタムデプロイ
+$ python deploy.py --agent-name my-agent --skip-checks
+→ オプション付き実行
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔧 便利なコマンド
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+◆ デプロイ前チェック
+$ python check_deployment.py
+
+◆ ローカルテスト（Web UI）
+$ adk web agents/
+
+◆ ローカルテスト（CLI）
+$ adk run agents/
+
+◆ デプロイされたエージェントを確認
+$ gcloud ai reasoning-engines list \
+    --project=agent-vi-473112 \
+    --location=us-central1
+
+◆ API有効化
+$ gcloud services enable aiplatform.googleapis.com
+$ gcloud services enable cloudbuild.googleapis.com
+$ gcloud services enable storage.googleapis.com
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📍 デプロイ先情報
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+プロジェクト:       agent-vi-473112
+リージョン:         us-central1
+ステージングバケット: gs://agent-test-0925
+
+管理コンソール:
+https://console.cloud.google.com/vertex-ai/agent-engine
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🏗️ エージェント構成
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+project_manager_agent (Root)
+└── paper_coordinator (Coordinator)
+    ├── research_agent      # Web検索・情報収集
+    ├── structure_agent     # 論文構成の計画
+    ├── writing_agent       # セクション執筆
+    ├── citation_agent      # 引用文献管理
+    └── review_agent        # 品質レビュー
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+❓ トラブルシューティング
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+【問題1】認証エラー
+→ gcloud auth login
+→ gcloud auth application-default login
+
+【問題2】依存関係エラー
+→ pip install -r requirements.txt
+
+【問題3】API未有効化エラー
+→ 上記の「API有効化」コマンドを実行
+
+【問題4】デプロイタイムアウト
+→ python deploy.py --skip-checks で再試行
+
+詳細は DEPLOYMENT.md を参照
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📚 ドキュメント
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+GETTING_STARTED.md  → 最初に読むべきガイド
+QUICKSTART.md       → クイックスタート
+DEPLOYMENT.md       → デプロイ手順詳細
+README.md           → プロジェクト詳細
+PROJECT_SUMMARY.md  → プロジェクトサマリー
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ 準備完了！デプロイを開始してください
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+推奨コマンド:
+$ python deploy.py
+
+または:
+$ ./run_deployment.sh
+
+成功を祈っています！ 🚀

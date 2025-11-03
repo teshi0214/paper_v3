@@ -1,0 +1,10 @@
+# Core dependencies for ADK Agent
+google-adk>=1.0.0
+google-cloud-aiplatform[agent_engines,adk]>=1.112.0
+
+# Additional dependencies
+cloudpickle>=3.0
+requests>=2.31.0
+
+# Google AI dependencies
+google-genai>=1.0.0
